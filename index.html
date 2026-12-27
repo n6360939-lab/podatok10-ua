@@ -1,0 +1,693 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Калькулятор податку 10% для OLX, Prom, Shafa — 2027</title>
+  <meta name="description" content="Безкоштовний калькулятор і трекер податку 10% з доходів через цифрові платформи у 2027 році: ліміт 2 000 € на продаж товарів на OLX, Prom, Shafa, Rozetka, послуги, таксі, доставка та оренда.">
+  <meta name="theme-color" content="#0057b7">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="uk_UA">
+  <meta property="og:title" content="Калькулятор податку 10% для продавців на платформах — 2027">
+  <meta property="og:description" content="Порахуйте ліміт 2 000 €, залишок без податку і прогноз податку 10% за Законом № 4903-IX. OLX, Prom, Shafa, Rozetka, таксі, доставка, оренда.">
+  <meta property="og:site_name" content="Податок 10% · 2027">
+  <meta name="twitter:card" content="summary">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='32' fill='%230057b7'/%3E%3Crect y='32' width='64' height='32' fill='%23ffd700'/%3E%3Ctext x='32' y='42' text-anchor='middle' font-family='Arial,sans-serif' font-size='22' font-weight='700' fill='%230b1f3a'%3E10%25%3C/text%3E%3C/svg%3E">
+  <style>
+    :root {
+      --blue: #0057b7;
+      --blue-dark: #0b3d7a;
+      --blue-soft: #e8f1fb;
+      --amber: #f5b400;
+      --amber-soft: #fff6d8;
+      --ink: #122033;
+      --muted: #5c6b80;
+      --line: #e3e9f2;
+      --bg: #f5f7fb;
+      --card: #ffffff;
+      --green: #0f8a5f;
+      --green-soft: #e5f6ee;
+      --red: #c5362c;
+      --red-soft: #fdecea;
+      --shadow: 0 10px 30px rgba(18, 32, 51, 0.06);
+      --radius: 20px;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: "Segoe UI", system-ui, -apple-system, Roboto, "Helvetica Neue", Arial, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.45;
+      -webkit-font-smoothing: antialiased;
+    }
+    .flag { height: 6px; background: linear-gradient(90deg, var(--blue) 50%, var(--amber) 50%); }
+    .wrap { width: min(720px, calc(100% - 28px)); margin: 0 auto; }
+    header.hero { padding: 22px 0 8px; }
+    .eyebrow {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: var(--blue-soft); color: var(--blue-dark);
+      font-size: 13px; font-weight: 700; letter-spacing: .01em;
+      padding: 6px 10px; border-radius: 999px;
+    }
+    h1 { font-size: clamp(28px, 7vw, 40px); line-height: 1.08; margin: 12px 0 8px; letter-spacing: -0.03em; }
+    .lead { margin: 0; color: var(--muted); font-size: 16px; }
+    nav.jump { display: flex; gap: 8px; overflow-x: auto; padding: 14px 0 4px; scrollbar-width: none; }
+    nav.jump a {
+      flex: 0 0 auto; text-decoration: none; color: var(--blue-dark);
+      background: #fff; border: 1px solid var(--line); border-radius: 999px;
+      padding: 8px 12px; font-size: 13px; font-weight: 650;
+    }
+    section { margin: 16px 0; }
+    .card {
+      background: var(--card); border: 1px solid var(--line);
+      border-radius: var(--radius); box-shadow: var(--shadow); padding: 18px;
+    }
+    h2 { font-size: 22px; margin: 0 0 6px; letter-spacing: -0.02em; }
+    .sub { margin: 0 0 14px; color: var(--muted); font-size: 14px; }
+    .tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 14px; }
+    .tab {
+      appearance: none; border: 1px solid var(--line); background: #f8fafc;
+      color: var(--ink); border-radius: 14px; padding: 12px 10px;
+      font: inherit; font-weight: 700; font-size: 14px; cursor: pointer; text-align: left;
+    }
+    .tab[aria-selected="true"] { background: var(--blue); color: #fff; border-color: var(--blue); }
+    label { display: block; font-size: 13px; font-weight: 700; margin: 0 0 6px; }
+    .field { margin-bottom: 12px; }
+    input, select, textarea {
+      width: 100%; border: 1px solid #d5deea; border-radius: 14px;
+      padding: 13px 14px; font: inherit; font-size: 18px; color: var(--ink);
+      background: #fff;
+    }
+    input:focus, select:focus, textarea:focus { outline: 3px solid #cfe3fb; border-color: var(--blue); }
+    .row2 { display: grid; grid-template-columns: 1fr; gap: 12px; }
+    .rate-note { font-size: 12px; color: var(--muted); margin: 6px 0 0; }
+    .results { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 6px; }
+    .stat {
+      background: #f8fafc; border: 1px solid var(--line); border-radius: 16px; padding: 12px;
+      min-height: 92px;
+    }
+    .stat.wide { grid-column: 1 / -1; }
+    .stat .k { display: block; font-size: 12px; color: var(--muted); font-weight: 700; margin-bottom: 6px; }
+    .stat .v { display: block; font-size: clamp(22px, 6vw, 30px); font-weight: 800; letter-spacing: -0.03em; font-variant-numeric: tabular-nums; }
+    .stat .s { display: block; margin-top: 4px; font-size: 12px; color: var(--muted); }
+    .stat.tax { background: var(--amber-soft); border-color: #f3e0a0; }
+    .stat.tax .v { color: #8a5a00; }
+    .stat.net { background: var(--green-soft); border-color: #c9eadb; }
+    .stat.net .v { color: var(--green); }
+    .hint {
+      margin-top: 12px; background: var(--blue-soft); color: var(--blue-dark);
+      border-radius: 14px; padding: 12px 14px; font-size: 14px;
+    }
+    .progress-wrap { margin: 8px 0 14px; }
+    .progress-top { display: flex; justify-content: space-between; gap: 8px; font-size: 13px; font-weight: 700; margin-bottom: 6px; }
+    .bar { height: 14px; background: #e8eef6; border-radius: 999px; overflow: hidden; }
+    .bar > span { display: block; height: 100%; width: 0; background: var(--green); border-radius: inherit; transition: width .25s ease, background .25s ease; }
+    .bar.amber > span { background: #e0a100; }
+    .bar.red > span { background: var(--red); }
+    .kpis { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 14px; }
+    .form-grid { display: grid; grid-template-columns: 1fr; gap: 10px; }
+    .btn {
+      appearance: none; border: 0; border-radius: 14px; padding: 13px 16px;
+      font: inherit; font-weight: 750; cursor: pointer;
+    }
+    .btn-primary { background: var(--blue); color: #fff; width: 100%; }
+    .btn-ghost { background: #fff; color: var(--ink); border: 1px solid var(--line); }
+    .btn-danger { background: var(--red-soft); color: var(--red); border: 1px solid #f3c9c5; }
+    .actions { display: flex; gap: 8px; flex-wrap: wrap; margin: 12px 0; }
+    .actions .btn { flex: 1 1 140px; }
+    .entries { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+    .entry {
+      display: grid; grid-template-columns: 1fr auto; gap: 8px; align-items: center;
+      border: 1px solid var(--line); border-radius: 14px; padding: 10px 12px; background: #fff;
+    }
+    .entry strong { display: block; font-size: 16px; }
+    .entry small { color: var(--muted); }
+    .del { border: 0; background: transparent; color: var(--red); font-weight: 700; cursor: pointer; font-size: 14px; }
+    .empty { color: var(--muted); font-size: 14px; padding: 8px 0; }
+    details {
+      border: 1px solid var(--line); border-radius: 14px; padding: 0 14px; background: #fff; margin-top: 8px;
+    }
+    details + details { margin-top: 8px; }
+    summary { cursor: pointer; font-weight: 750; padding: 13px 0; }
+    details p { margin: 0 0 12px; color: #314155; font-size: 15px; }
+    .disclaimer {
+      margin-top: 12px; background: #f8fafc; border-left: 4px solid var(--amber);
+      padding: 12px 14px; border-radius: 12px; font-size: 14px; color: #314155;
+    }
+    .lead-card { background: linear-gradient(180deg, #ffffff, #f7fbff); }
+    .hidden { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+    .ok {
+      display: none; margin-top: 10px; background: var(--green-soft); color: #0b5c40;
+      border-radius: 12px; padding: 12px; font-weight: 650;
+    }
+    .ok.show { display: block; }
+    .err { display: none; margin-top: 10px; color: var(--red); font-size: 14px; }
+    .err.show { display: block; }
+    .lead-summary {
+      margin: 10px 0; white-space: pre-wrap; background: #fff; color: var(--ink);
+      border: 1px solid #c9eadb; border-radius: 12px; padding: 12px;
+      font: inherit; font-size: 15px; font-weight: 550;
+    }
+    .copy-btn { width: 100%; margin-top: 4px; background: var(--blue); color: #fff; }
+    .copy-note { margin: 8px 0 0; font-size: 13px; font-weight: 550; }
+    .teaser { background: #0b3d7a; color: #fff; }
+    .teaser h2, .teaser p { color: #fff; }
+    .teaser p { opacity: .9; }
+    .pill {
+      display: inline-block; background: var(--amber); color: #3d2c00;
+      font-weight: 800; font-size: 12px; border-radius: 999px; padding: 4px 8px; margin-bottom: 8px;
+    }
+    footer { padding: 8px 0 36px; color: var(--muted); font-size: 13px; }
+    @media (min-width: 640px) {
+      .row2, .form-grid.two { grid-template-columns: 1fr 1fr; }
+      .card { padding: 22px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="flag" aria-hidden="true"></div>
+  <header class="hero wrap">
+    <span class="eyebrow">Закон № 4903-IX · з 1 січня 2027</span>
+    <h1>Податок 10% з доходів через платформи</h1>
+    <p class="lead">Швидкий розрахунок і трекер продажів для OLX, Prom, Shafa, Rozetka, таксі, доставки та оренди. Дані трекера зберігаються лише у вашому браузері.</p>
+    <nav class="jump" aria-label="Розділи">
+      <a href="#calc">Калькулятор</a>
+      <a href="#tracker">Трекер</a>
+      <a href="#rules">Правила 2027</a>
+      <a href="#lead">Бухгалтер / ФОП</a>
+    </nav>
+  </header>
+
+  <main class="wrap">
+    <section id="calc" class="card" aria-labelledby="calc-title">
+      <h2 id="calc-title">Швидкий калькулятор</h2>
+      <p class="sub">Введіть суму в гривнях — розрахунок оновлюється одразу.</p>
+
+      <div class="tabs" role="tablist" aria-label="Тип доходу">
+        <button class="tab" role="tab" id="tab-goods" aria-selected="true" aria-controls="calc-panel" type="button">Продаж товарів<br><span style="font-weight:600;font-size:12px;opacity:.9">OLX, Prom, Shafa, Rozetka</span></button>
+        <button class="tab" role="tab" id="tab-services" aria-selected="false" aria-controls="calc-panel" type="button">Послуги, таксі/доставка,<br><span style="font-weight:600;font-size:12px;opacity:.9">оренда</span></button>
+      </div>
+
+      <div id="calc-panel" role="tabpanel">
+        <div class="row2">
+          <div class="field">
+            <label for="amount">Сума доходу, грн</label>
+            <input id="amount" inputmode="decimal" autocomplete="off" placeholder="Наприклад, 120 000" value="">
+          </div>
+          <div class="field">
+            <label for="rate">Курс НБУ, грн за 1 €</label>
+            <input id="rate" inputmode="decimal" autocomplete="off" value="47.9354">
+            <p class="rate-note" id="rate-note">Запасний курс НБУ: 47,9354 грн/€ на 28.12.2026. Можна змінити вручну.</p>
+          </div>
+        </div>
+
+        <div class="results" aria-live="polite">
+          <div class="stat" id="limit-card">
+            <span class="k">Ліміт 2 000 € у гривнях</span>
+            <span class="v" id="out-limit">—</span>
+            <span class="s" id="out-limit-sub">за обраним курсом</span>
+          </div>
+          <div class="stat" id="left-card">
+            <span class="k">Ще залишилось без податку</span>
+            <span class="v" id="out-left">—</span>
+            <span class="s" id="out-left-sub">до ліміту 2 000 €</span>
+          </div>
+          <div class="stat">
+            <span class="k">Оподатковувана сума</span>
+            <span class="v" id="out-taxable">0 грн</span>
+            <span class="s" id="out-taxable-sub">перевищення ліміту</span>
+          </div>
+          <div class="stat tax">
+            <span class="k">Прогноз податку 10%</span>
+            <span class="v" id="out-tax">0 грн</span>
+            <span class="s">10% ПДФО · військовий збір не сплачується</span>
+          </div>
+          <div class="stat net wide">
+            <span class="k">Чистий дохід після податку</span>
+            <span class="v" id="out-net">0 грн</span>
+            <span class="s">сума доходу мінус прогноз податку</span>
+          </div>
+        </div>
+        <p class="hint" id="fop-hint"></p>
+      </div>
+    </section>
+
+    <section id="tracker" class="card" aria-labelledby="tracker-title">
+      <h2 id="tracker-title">Трекер продажів по всіх платформах</h2>
+      <p class="sub">Ліміт 2 000 € рахується сумарно по всіх платформах за календарний рік. Записи лишаються на цьому пристрої.</p>
+
+      <div class="progress-wrap">
+        <div class="progress-top">
+          <span>Ліміт товарів 2 000 €</span>
+          <span id="progress-label">0%</span>
+        </div>
+        <div class="bar" id="limit-bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span id="limit-fill"></span></div>
+      </div>
+
+      <div class="kpis">
+        <div class="stat"><span class="k">Всього товарів</span><span class="v" id="kpi-goods">0 грн</span></div>
+        <div class="stat"><span class="k">Послуги, оренда, таксі</span><span class="v" id="kpi-services">0 грн</span></div>
+        <div class="stat"><span class="k">Залишок ліміту 2 000 €</span><span class="v" id="kpi-left">—</span></div>
+        <div class="stat tax"><span class="k">Прогноз податку за 2027</span><span class="v" id="kpi-tax">0 грн</span></div>
+      </div>
+
+      <form id="sale-form" class="form-grid two" autocomplete="off">
+        <div class="field">
+          <label for="sale-date">Дата</label>
+          <input id="sale-date" type="date" required>
+        </div>
+        <div class="field">
+          <label for="sale-platform">Платформа</label>
+          <select id="sale-platform" required>
+            <option>OLX</option>
+            <option>Prom</option>
+            <option>Shafa</option>
+            <option>Rozetka</option>
+            <option>Uklon/Bolt/Glovo</option>
+            <option>Оренда</option>
+            <option>Інше</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="sale-type">Тип</label>
+          <select id="sale-type" required>
+            <option value="goods">Товари</option>
+            <option value="services">Послуги / таксі / оренда</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="sale-amount">Сума, грн</label>
+          <input id="sale-amount" inputmode="decimal" required placeholder="0">
+        </div>
+        <div class="field" style="grid-column: 1 / -1;">
+          <label for="sale-note">Нотатка</label>
+          <input id="sale-note" maxlength="120" placeholder="Необов’язково, наприклад «зимова куртка»">
+        </div>
+        <div style="grid-column: 1 / -1;">
+          <button class="btn btn-primary" type="submit">Додати запис</button>
+        </div>
+      </form>
+
+      <div class="actions">
+        <button class="btn btn-ghost" id="export-csv" type="button">Експорт CSV</button>
+        <button class="btn btn-danger" id="clear-all" type="button">Очистити</button>
+      </div>
+      <ul class="entries" id="entries"></ul>
+      <p class="empty" id="entries-empty">Записів ще немає. Додайте перший продаж або дохід.</p>
+    </section>
+
+    <section id="rules" class="card" aria-labelledby="rules-title">
+      <h2 id="rules-title">Короткі правила 2027</h2>
+      <p class="sub">Пам’ятка за публічними роз’ясненнями Закону № 4903-IX. Норми про доходи через платформи діють з 1 січня 2027 року.</p>
+
+      <details open>
+        <summary>Ліміт 2 000 € на продаж товарів</summary>
+        <p>Дохід від продажу товарів через зареєстровані цифрові платформи до 2 000 € за календарний рік не оподатковується. Якщо сума більша, 10% ПДФО нараховується лише на перевищення, а не на весь оборот. Ліміт перераховують у гривні за офіційним курсом НБУ; для річного ліміту орієнтир — курс на 1 січня. Поки курс на 1 січня 2027 року не встановлено, калькулятор бере останній доступний курс НБУ, і його можна змінити.</p>
+      </details>
+      <details>
+        <summary>10% з першої гривні на послуги, таксі та оренду</summary>
+        <p>Для особистих послуг, таксі, доставки та оренди через платформи ліміт 2 000 € не діє: податок 10% рахується з першої гривні. Ставка 10% — це ПДФО. Військовий збір із цих доходів окремо не сплачується. Якщо річний дохід перевищує 834 мінімальні зарплати, на суму перевищення може застосовуватися ставка 23%.</p>
+      </details>
+      <details>
+        <summary>Суми з усіх платформ складаються</summary>
+        <p>Ліміт 2 000 € — не на кожну платформу окремо, а загальна сума продажів товарів однієї людини по всіх платформах за рік. Наприклад, продажі на OLX, Prom, Shafa і Rozetka додаються разом.</p>
+      </details>
+      <details>
+        <summary>Верифікація через «Дію»</summary>
+        <p>Платформи мають ідентифікувати продавців і звітувати до ДПС. На OLX підтвердження особи через «Дію» стає обов’язковим з 1 січня 2027 року для продавців, які оформлюють замовлення через «OLX Доставку». Платформа отримує реєстраційний номер облікової картки платника податків, а податок понад ліміт утримує як податковий агент.</p>
+      </details>
+      <details>
+        <summary>Оренда поза платформами — окремі правила</summary>
+        <p>Якщо житло здають не через цифрову платформу, діє інший порядок: з 23 жовтня 2026 року ПДФО з оренди житлової нерухомості становить 5%, а орендодавець декларує дохід самостійно. Цей калькулятор рахує дохід саме через платформи.</p>
+      </details>
+      <p class="disclaimer">Цей інструмент має інформаційний характер і не є офіційною податковою консультацією, розрахунком ДПС чи заміною консультації бухгалтера. Підсумкову суму визначає платформа або податкова за фактичними даними та застосовним курсом.</p>
+    </section>
+
+    <section id="lead" class="card lead-card" aria-labelledby="lead-title">
+      <h2 id="lead-title">Консультація бухгалтера / відкриття ФОП</h2>
+      <p class="sub">Залиште заявку, якщо хочете порівняти 10% із єдиним податком або розібратися зі своєю ситуацією. Це заявка на зв’язок, не юридичний висновок.</p>
+      <!-- GitHub Pages is static, so this form never POSTs. Submission is handled in the browser.
+           NEXT: to send leads automatically, put the owner's Telegram bot or contact URL in LEAD_CONTACT_URL below
+           and open it with the copied request text. Do not add a placeholder or invented handle. -->
+      <form name="accountant-lead" id="lead-form" action="#lead" method="get" onsubmit="return false;">
+        <div class="field">
+          <label for="lead-name">Ім’я</label>
+          <input id="lead-name" name="name" required maxlength="80" autocomplete="name" placeholder="Як до вас звертатися">
+        </div>
+        <div class="field">
+          <label for="lead-contact">Telegram (@username) або телефон</label>
+          <input id="lead-contact" name="contact" required maxlength="80" autocomplete="tel" placeholder="@username або +380…">
+        </div>
+        <div class="field">
+          <label for="lead-situation">Коротка ситуація</label>
+          <select id="lead-situation" name="situation" required>
+            <option value="">Оберіть варіант</option>
+            <option>Продаю товари на OLX, Prom, Shafa або Rozetka</option>
+            <option>Послуги, таксі або доставка</option>
+            <option>Здаю житло через платформу</option>
+            <option>Хочу відкрити ФОП</option>
+            <option>Інше</option>
+          </select>
+        </div>
+        <button class="btn btn-primary" type="submit">Сформувати заявку</button>
+        <div class="ok" id="lead-ok" role="status">
+          <strong>Заявку сформовано.</strong>
+          <p class="copy-note">Скопіюйте текст нижче. Автоматичне надсилання ще не підключене, тому заявка сама нікуди не відправляється.</p>
+          <pre class="lead-summary" id="lead-summary"></pre>
+          <button class="btn copy-btn" id="copy-lead" type="button">Скопіювати заявку</button>
+          <p class="copy-note" id="copy-status"></p>
+        </div>
+      </form>
+    </section>
+
+    <section class="card teaser" aria-labelledby="bot-title">
+      <span class="pill">Скоро запуск</span>
+      <h2 id="bot-title">Telegram-бот трекер</h2>
+      <p>Готуємо бота, який нагадуватиме про ліміт 2 000 € і допоможе вести продажі прямо в Telegram. Поки що збережіть цю сторінку — калькулятор і трекер уже працюють тут, без реєстрації.</p>
+      <button class="btn" id="save-page" type="button" style="background:#ffd700;color:#1b2a12;margin-top:8px;">Збережіть сторінку</button>
+      <p class="ok" id="save-ok" role="status" style="background:rgba(255,255,255,.12);color:#fff;">Додайте сторінку в закладки браузера: меню → «Закладки» або зірочка в адресному рядку.</p>
+    </section>
+  </main>
+
+  <footer class="wrap">
+    Інформаційний калькулятор для фізичних осіб. Не є офіційним сервісом ДПС, OLX чи інших платформ.
+  </footer>
+
+  <script>
+    (function () {
+      var DEFAULT_RATE = 47.9354;
+      var DEFAULT_RATE_DATE = "28.12.2026";
+      var LIMIT_EUR = 2000;
+      var TAX_RATE = 0.10;
+      var STORE_KEY = "platform-tax-tracker-2027";
+      var mode = "goods";
+      var rateManual = false;
+      var entries = [];
+
+      var amountEl = document.getElementById("amount");
+      var rateEl = document.getElementById("rate");
+      var rateNote = document.getElementById("rate-note");
+
+      function parseNum(value) {
+        if (value == null) return 0;
+        var s = String(value).replace(/\s/g, "").replace(/\u00a0/g, "").replace(",", ".");
+        var n = Number(s);
+        return Number.isFinite(n) ? n : 0;
+      }
+
+      function money(n) {
+        return new Intl.NumberFormat("uk-UA", { maximumFractionDigits: 0 }).format(Math.round(n)) + " грн";
+      }
+
+      function rateText(n) {
+        return new Intl.NumberFormat("uk-UA", { minimumFractionDigits: 4, maximumFractionDigits: 4 }).format(n);
+      }
+
+      function currentRate() {
+        var r = parseNum(rateEl.value);
+        return r > 0 ? r : DEFAULT_RATE;
+      }
+
+      function setMode(next) {
+        mode = next;
+        document.getElementById("tab-goods").setAttribute("aria-selected", next === "goods" ? "true" : "false");
+        document.getElementById("tab-services").setAttribute("aria-selected", next === "services" ? "true" : "false");
+        renderCalc();
+      }
+
+      function renderCalc() {
+        var amount = Math.max(0, parseNum(amountEl.value));
+        var rate = currentRate();
+        var limitUah = LIMIT_EUR * rate;
+        var taxable, left, tax;
+        var goods = mode === "goods";
+
+        if (goods) {
+          taxable = Math.max(0, amount - limitUah);
+          left = Math.max(0, limitUah - amount);
+          document.getElementById("out-limit").textContent = money(limitUah);
+          document.getElementById("out-limit-sub").textContent = "2 000 € × " + rateText(rate);
+          document.getElementById("out-left").textContent = money(left);
+          document.getElementById("out-left-sub").textContent = amount > limitUah ? "ліміт уже вичерпано" : "до ліміту 2 000 €";
+          document.getElementById("out-taxable-sub").textContent = "сума понад ліміт 2 000 €";
+        } else {
+          taxable = amount;
+          left = 0;
+          document.getElementById("out-limit").textContent = "Не діє";
+          document.getElementById("out-limit-sub").textContent = "для послуг, таксі та оренди ліміту немає";
+          document.getElementById("out-left").textContent = "0 грн";
+          document.getElementById("out-left-sub").textContent = "податок з першої гривні";
+          document.getElementById("out-taxable-sub").textContent = "увесь дохід оподатковується";
+        }
+
+        tax = taxable * TAX_RATE;
+        document.getElementById("out-taxable").textContent = money(taxable);
+        document.getElementById("out-tax").textContent = money(tax);
+        document.getElementById("out-net").textContent = money(Math.max(0, amount - tax));
+
+        var hint = document.getElementById("fop-hint");
+        if (goods && amount <= limitUah) {
+          hint.textContent = "Поки продажі товарів не перевищують 2 000 € на рік, податок 0%. Відкривати ФОП лише через цей податок зазвичай не потрібно. Якщо оборот стабільно більший, порівняйте 10% ПДФО з єдиним податком 2 або 3 групи — з урахуванням ЄСВ та обліку.";
+        } else if (goods) {
+          hint.textContent = "З перевищення ліміту прогноз — 10% ПДФО. Якщо продажі товарів регулярно значно більші за 2 000 €, варто порівняти це навантаження з ФОП 2 або 3 групи. Це орієнтир, а не рекомендація відкривати ФОП.";
+        } else {
+          hint.textContent = "Для послуг, таксі, доставки та оренди через платформу 10% рахується з першої гривні. За регулярного доходу порівняйте цю ставку з єдиним податком ФОП 2 або 3 групи, включно з ЄСВ. Рішення залежить від обсягу, тому краще звірити його з бухгалтером.";
+        }
+      }
+
+      document.getElementById("tab-goods").addEventListener("click", function () { setMode("goods"); });
+      document.getElementById("tab-services").addEventListener("click", function () { setMode("services"); });
+      amountEl.addEventListener("input", renderCalc);
+      rateEl.addEventListener("input", function () {
+        rateManual = true;
+        rateNote.textContent = "Курс змінено вручну: " + rateText(currentRate()) + " грн/€.";
+        renderCalc();
+        renderTracker();
+      });
+
+      function loadRate() {
+        var ctrl = typeof AbortController !== "undefined" ? new AbortController() : null;
+        var timer = setTimeout(function () { if (ctrl) ctrl.abort(); }, 6000);
+        fetch("https://bank.gov.ua/NBUStatService/v1/statdirectory/exchange?valcode=EUR&json", ctrl ? { signal: ctrl.signal } : undefined)
+          .then(function (res) { if (!res.ok) throw new Error("nbu"); return res.json(); })
+          .then(function (data) {
+            var row = Array.isArray(data) ? data[0] : null;
+            var rate = row && Number(row.rate);
+            if (!rate || rate <= 0) throw new Error("nbu");
+            if (rateManual) return;
+            rateEl.value = String(rate);
+            rateNote.textContent = "Актуальний курс НБУ: " + rateText(rate) + " грн/€" + (row.exchangedate ? " на " + row.exchangedate : "") + ". Можна змінити вручну.";
+            renderCalc();
+            renderTracker();
+          })
+          .catch(function () {
+            if (!rateManual) {
+              rateEl.value = String(DEFAULT_RATE);
+              rateNote.textContent = "Курс НБУ зараз недоступний. Використано запасний курс " + rateText(DEFAULT_RATE) + " грн/€ на " + DEFAULT_RATE_DATE + ".";
+            }
+          })
+          .finally(function () { clearTimeout(timer); });
+      }
+
+      function loadEntries() {
+        try {
+          var raw = localStorage.getItem(STORE_KEY);
+          var parsed = raw ? JSON.parse(raw) : [];
+          entries = Array.isArray(parsed) ? parsed : [];
+        } catch (e) {
+          entries = [];
+        }
+      }
+
+      function saveEntries() {
+        try { localStorage.setItem(STORE_KEY, JSON.stringify(entries)); } catch (e) {}
+      }
+
+      function renderTracker() {
+        var rate = currentRate();
+        var limitUah = LIMIT_EUR * rate;
+        var goods = 0, services = 0;
+        entries.forEach(function (item) {
+          var sum = Math.max(0, Number(item.amount) || 0);
+          if (item.type === "services") services += sum;
+          else goods += sum;
+        });
+        var used = limitUah > 0 ? goods / limitUah : 0;
+        var pct = used * 100;
+        var shown = Math.min(100, pct);
+        var left = Math.max(0, limitUah - goods);
+        var tax = Math.max(0, goods - limitUah) * TAX_RATE + services * TAX_RATE;
+
+        document.getElementById("kpi-goods").textContent = money(goods);
+        document.getElementById("kpi-services").textContent = money(services);
+        document.getElementById("kpi-left").textContent = money(left);
+        document.getElementById("kpi-tax").textContent = money(tax);
+        document.getElementById("progress-label").textContent = new Intl.NumberFormat("uk-UA", { maximumFractionDigits: 0 }).format(pct) + "%";
+
+        var bar = document.getElementById("limit-bar");
+        var fill = document.getElementById("limit-fill");
+        fill.style.width = shown + "%";
+        bar.classList.remove("amber", "red");
+        if (pct > 100) bar.classList.add("red");
+        else if (pct >= 80) bar.classList.add("amber");
+        bar.setAttribute("aria-valuenow", String(Math.round(shown)));
+
+        var list = document.getElementById("entries");
+        var empty = document.getElementById("entries-empty");
+        list.innerHTML = "";
+        empty.style.display = entries.length ? "none" : "block";
+        entries.slice().sort(function (a, b) { return String(b.date).localeCompare(String(a.date)); }).forEach(function (item) {
+          var li = document.createElement("li");
+          li.className = "entry";
+          var info = document.createElement("div");
+          var title = document.createElement("strong");
+          title.textContent = money(item.amount) + " · " + item.platform;
+          var meta = document.createElement("small");
+          var typeLabel = item.type === "services" ? "Послуги / таксі / оренда" : "Товари";
+          meta.textContent = formatDate(item.date) + " · " + typeLabel + (item.note ? " · " + item.note : "");
+          info.appendChild(title);
+          info.appendChild(meta);
+          var del = document.createElement("button");
+          del.type = "button";
+          del.className = "del";
+          del.textContent = "Видалити";
+          del.addEventListener("click", function () {
+            entries = entries.filter(function (x) { return x.id !== item.id; });
+            saveEntries();
+            renderTracker();
+          });
+          li.appendChild(info);
+          li.appendChild(del);
+          list.appendChild(li);
+        });
+      }
+
+      function formatDate(iso) {
+        if (!iso || !/^\d{4}-\d{2}-\d{2}$/.test(iso)) return iso || "";
+        var p = iso.split("-");
+        return p[2] + "." + p[1] + "." + p[0];
+      }
+
+      function todayISO() {
+        var d = new Date();
+        var m = String(d.getMonth() + 1).padStart(2, "0");
+        var day = String(d.getDate()).padStart(2, "0");
+        return d.getFullYear() + "-" + m + "-" + day;
+      }
+
+      document.getElementById("sale-date").value = todayISO();
+
+      document.getElementById("sale-form").addEventListener("submit", function (e) {
+        e.preventDefault();
+        var amount = parseNum(document.getElementById("sale-amount").value);
+        if (!(amount > 0)) {
+          document.getElementById("sale-amount").focus();
+          return;
+        }
+        entries.push({
+          id: String(Date.now()) + "-" + Math.random().toString(16).slice(2),
+          date: document.getElementById("sale-date").value || todayISO(),
+          platform: document.getElementById("sale-platform").value,
+          type: document.getElementById("sale-type").value,
+          amount: amount,
+          note: document.getElementById("sale-note").value.trim()
+        });
+        saveEntries();
+        document.getElementById("sale-amount").value = "";
+        document.getElementById("sale-note").value = "";
+        renderTracker();
+      });
+
+      document.getElementById("clear-all").addEventListener("click", function () {
+        if (!entries.length) return;
+        if (!confirm("Очистити всі записи трекера на цьому пристрої?")) return;
+        entries = [];
+        saveEntries();
+        renderTracker();
+      });
+
+      function csvCell(value) {
+        var s = String(value == null ? "" : value);
+        if (/[;"\n]/.test(s)) s = '"' + s.replace(/"/g, '""') + '"';
+        return s;
+      }
+
+      document.getElementById("export-csv").addEventListener("click", function () {
+        var rows = [["Дата", "Платформа", "Тип", "Сума, грн", "Нотатка"]];
+        entries.forEach(function (item) {
+          rows.push([
+            formatDate(item.date),
+            item.platform,
+            item.type === "services" ? "Послуги / таксі / оренда" : "Товари",
+            String(item.amount).replace(".", ","),
+            item.note || ""
+          ]);
+        });
+        var csv = "\uFEFF" + rows.map(function (r) { return r.map(csvCell).join(";"); }).join("\r\n");
+        var blob = new Blob([csv], { type: "text/csv;charset=utf-8" });
+        var url = URL.createObjectURL(blob);
+        var a = document.createElement("a");
+        a.href = url;
+        a.download = "treker-podatok-2027.csv";
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        setTimeout(function () { URL.revokeObjectURL(url); }, 500);
+      });
+
+      var leadForm = document.getElementById("lead-form");
+      var leadSummaryText = "";
+      // NEXT: paste the owner's real Telegram bot or contact URL here, for example a t.me link they provide.
+      // Leave empty until that URL is known. An empty value keeps the form fully client-side.
+      var LEAD_CONTACT_URL = "";
+
+      leadForm.addEventListener("submit", function (e) {
+        e.preventDefault();
+        var name = document.getElementById("lead-name").value.trim();
+        var contact = document.getElementById("lead-contact").value.trim();
+        var situation = document.getElementById("lead-situation").value.trim();
+        if (!name || !contact || !situation) return;
+        leadSummaryText = [
+          "Заявка: консультація бухгалтера / відкриття ФОП",
+          "Ім’я: " + name,
+          "Контакт: " + contact,
+          "Ситуація: " + situation
+        ].join("\n");
+        document.getElementById("lead-summary").textContent = leadSummaryText;
+        document.getElementById("copy-status").textContent = "";
+        document.getElementById("lead-ok").classList.add("show");
+        if (LEAD_CONTACT_URL) {
+          // Reserved for the owner's contact URL. Not used while LEAD_CONTACT_URL is empty.
+        }
+      });
+
+      document.getElementById("copy-lead").addEventListener("click", function () {
+        var status = document.getElementById("copy-status");
+        function done() { status.textContent = "Заявку скопійовано."; }
+        function fail() { status.textContent = "Не вдалося скопіювати автоматично. Виділіть текст заявки та скопіюйте його вручну."; }
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(leadSummaryText).then(done).catch(fail);
+        } else {
+          var area = document.createElement("textarea");
+          area.value = leadSummaryText;
+          document.body.appendChild(area);
+          area.select();
+          try { document.execCommand("copy") ? done() : fail(); } catch (err) { fail(); }
+          area.remove();
+        }
+      });
+
+      document.getElementById("save-page").addEventListener("click", function () {
+        document.getElementById("save-ok").classList.add("show");
+      });
+
+      loadEntries();
+      renderCalc();
+      renderTracker();
+      loadRate();
+    })();
+  </script>
+</body>
+</html>
